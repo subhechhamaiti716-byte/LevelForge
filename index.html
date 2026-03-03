@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LevelForge - Arcade Shooter</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast"></div>
+
+  <!-- AUTH SCREEN -->
+  <div id="screen-auth" class="screen">
+    <div class="card" id="login-card">
+      <h2 class="title-glow">LevelForge</h2>
+      <form id="login-form">
+        <div class="form-group">
+          <input type="email" id="login-email" placeholder=" " required>
+          <label for="login-email">Email Address</label>
+        </div>
+        <div class="form-group">
+          <input type="password" id="login-password" placeholder=" " required>
+          <label for="login-password">Password</label>
+        </div>
+        <button type="submit" class="btn btn-primary">Login to Terminal</button>
+        <div class="toggle-link" id="show-signup"><p>Don't have an account? <span>Sign up</span></p></div>
+      </form>
+    </div>
+
+    <div class="card hidden" id="signup-card">
+      <h2 class="title-glow">Join Forge</h2>
+      <form id="signup-form">
+        <div class="form-group">
+          <input type="text" id="signup-name" placeholder=" " required>
+          <label for="signup-name">Full Name</label>
+        </div>
+        <div class="form-group">
+          <input type="text" id="signup-username" placeholder=" " required>
+          <label for="signup-username">Callsign (Username)</label>
+        </div>
+        <div class="form-group">
+          <input type="email" id="signup-email" placeholder=" " required>
+          <label for="signup-email">Email Address</label>
+        </div>
+        <div class="form-group">
+          <input type="password" id="signup-password" placeholder=" " required>
+          <label for="signup-password">Secure Password (8+ chars, upper, num, special)</label>
+          <div id="pwd-error" class="error-msg"></div>
+        </div>
+        <div class="form-group">
+          <input type="password" id="signup-confirm" placeholder=" " required>
+          <label for="signup-confirm">Confirm Password</label>
+          <div id="pwd-match-error" class="error-msg"></div>
+        </div>
+        <button type="submit" class="btn btn-accent">Initialize Account</button>
+        <div class="toggle-link" id="show-login"><p>Already registered? <span>Login</span></p></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN MENU SCREEN -->
+  <div id="screen-menu" class="screen hidden">
+    <div class="header-actions">
+      <div id="player-greeting" class="text-muted"></div>
+      <button id="btn-logout" class="btn btn-danger btn-small">Disconnect</button>
+    </div>
+    
+    <h1 class="title-glow" style="margin-bottom: 3rem; font-size: 4rem;">LevelForge</h1>
+    
+    <div class="menu-stats">
+      <div><span id="high-score-display" class="text-accent">0</span> High Score</div>
+      <div><span id="levels-unlocked-display">1</span> Unlocked</div>
+    </div>
+    
+    <div style="width: 100%; max-width: 320px;">
+      <button id="btn-play" class="btn btn-primary">LAUNCH MISSION</button>
+      
+      <div class="difficulty-container" style="margin-top: 2rem;">
+        <label>System Difficulty</label>
+        <select id="difficulty-select">
+          <option value="easy">Casual (Easy)</option>
+          <option value="medium" selected>Standard (Medium)</option>
+          <option value="hard">Hardcore (Hard)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAMEPLAY SCREEN -->
+  <div id="screen-game" class="screen hidden" style="padding: 0;">
+    <div class="game-container">
+      <div class="hud">
+        <div class="hud-score">SCORE: <span id="hud-score">0</span></div>
+        <div class="hud-level">SECTOR: <span id="hud-level">1</span></div>
+        <div class="hud-lives">HULL: <span id="hud-lives">♥♥♥</span></div>
+      </div>
+      <canvas id="game-canvas"></canvas>
+      <div class="controls-hint">W A S D to Move | Mouse to Aim & Shoot | ESC to Pause</div>
+    </div>
+  </div>
+
+  <!-- PAUSE OVERLAY -->
+  <div id="screen-pause" class="screen overlay hidden">
+    <div class="modal-content">
+      <h2>SIMULATION PAUSED</h2>
+      <button id="btn-resume" class="btn btn-primary">Resume</button>
+      <button id="btn-restart" class="btn btn-accent">Restart Sector</button>
+      <button id="btn-exit" class="btn btn-danger">Abort Mission</button>
+    </div>
+  </div>
+
+  <!-- LEVEL COMPLETE OVERLAY -->
+  <div id="screen-level-complete" class="screen overlay hidden">
+    <div class="modal-content success">
+      <h2>SECTOR CLEARED</h2>
+      <div class="stars" id="level-stars">
+        <span>★</span><span>★</span><span>★</span>
+      </div>
+      <div class="score-summary">
+        Total Score<br><span id="summary-score">0</span>
+      </div>
+      <button id="btn-next-level" class="btn btn-primary">Transmit to Next Sector</button>
+      <button id="btn-menu-from-win" class="btn btn-accent">Return to Base</button>
+    </div>
+  </div>
+
+  <!-- GAME OVER OVERLAY -->
+  <div id="screen-game-over" class="screen overlay hidden">
+    <div class="modal-content danger">
+      <h2>HULL INTEGRITY CRITICAL</h2>
+      <div class="score-summary">
+        Final Signal Score<br><span id="final-score">0</span>
+      </div>
+      <button id="btn-retry" class="btn btn-primary">Re-Launch Mission</button>
+      <button id="btn-menu-from-fail" class="btn btn-accent">Return to Base</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
